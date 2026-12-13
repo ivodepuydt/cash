@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cash</title>
+<meta name="theme-color" content="#2a7fd0">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cash">
+<!--
+  Omhulsel voor FinZen Cash (IdeeFin) — versie 2026-12-13
+  Bewust ZONDER manifest en service worker: zo bewaart de snelkoppeling op het startscherm
+  de volledige persoonlijke link, inclusief het deel na het #-teken.
+  Persoonlijke link per gebruiker:
+     https://ivodepuydt.github.io/cash/#https://script.google.com/macros/s/....../exec
+  (alleen de ID tussen /s/ en /exec na het # mag ook).
+  Er staat geen enkel persoonlijk adres in dit bestand: het komt uit de link zelf.
+-->
+<style>
+  html, body { margin:0; height:100%; background:#b4e8cc; font-family:Roboto, Arial, sans-serif; }
+  iframe { position:fixed; inset:0; width:100%; height:100%; height:100dvh; border:0; display:block; }
+  #fout { display:none; max-width:420px; margin:60px auto; background:#fff; border-radius:12px;
+          padding:22px; font-size:17px; line-height:1.45; color:#222; text-align:center; }
+  #fout b { color:#b3261e; }
+</style>
+</head>
+<body>
+<div id="fout"><b>Deze link is niet volledig.</b><br><br>
+Open de persoonlijke Cash-link die je van Ivo kreeg, en zet díe op je startscherm.</div>
+<iframe id="app" title="Cash betalingen" hidden></iframe>
+<script>
+  // Haalt de web-app-ID uit het deel na het #-teken: een volledige /exec-URL of alleen de ID.
+  // Enkel adressen van script.google.com/macros/s/.../exec worden getoond, niets anders.
+  function webAppUrl(h) {
+    h = decodeURIComponent(String(h || '').replace(/^#/, '')).trim();
+    var m = h.match(/^https:\/\/script\.google\.com\/macros\/s\/([\w-]{20,})\/exec\/?$/) || h.match(/^([\w-]{20,})$/);
+    return m ? 'https://script.google.com/macros/s/' + m[1] + '/exec' : '';
+  }
+  var url = webAppUrl(location.hash);
+  if (url) {
+    var f = document.getElementById('app');
+    f.src = url; f.hidden = false;
+  } else {
+    document.getElementById('fout').style.display = 'block';
+  }
+  // Een andere link geplakt in hetzelfde tabblad: opnieuw opbouwen
+  window.addEventListener('hashchange', function () { location.reload(); });
+</script>
+</body>
+</html>
